@@ -12,5 +12,12 @@
 import axios from 'axios';
 
 // Твій код тут
-const quote = document.querySelector('.quote');
-console.log(quote);
+const quoteBlock = document.querySelector('.quote');
+
+const showQuote = async () => {
+  const response = await axios.get('https://dummyjson.com/quotes/random');
+  const { quote, author } = response.data;
+  quoteBlock.textContent = `${quote} — ${author}`;
+};
+
+showQuote();
